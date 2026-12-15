@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look — The Twinlight Gallery</title>
+<meta name="description" content="A spot-the-difference game: four hand-painted scenes, 36 differences, one lying twin in each frame.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23ff5a4e' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f2c96b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<noscript><p style="text-align:center;padding:40px;font-size:20px">Second Look needs JavaScript to hang its paintings.</p></noscript>
+<div id="app">
+  <header id="hud" class="hidden">
+    <div class="hud-left">
+      <div id="scene-name">Harbor Dawn</div>
+      <div id="scene-sub">Scene 1 of 4</div>
+    </div>
+    <div id="left-counter" aria-live="polite"><span id="left-num">7</span><span id="left-word">LEFT</span></div>
+    <div class="hud-mid">
+      <div id="timer-wrap"><span id="timer">3:00</span><div id="timer-bar"><div id="timer-fill"></div></div></div>
+      <div id="score-line">Score <b id="score">0</b> <span id="combo"></span></div>
+    </div>
+    <div class="hud-btns">
+      <button id="btn-hint" title="Hint (H)">Hint <span id="hint-count">3</span></button>
+      <button id="btn-mag" title="Magnifier (M)">Magnifier</button>
+      <button id="btn-pause" title="Pause (P)">Pause</button>
+      <button id="btn-restart" title="Restart scene">Restart</button>
+      <button id="btn-menu" title="Back to gallery">Gallery</button>
+    </div>
+  </header>
+
+  <main id="stage" class="hidden">
+    <figure class="panel" id="panel-a">
+      <canvas id="canvas-a" width="590" height="540"></canvas>
+      <figcaption>ORIGINAL</figcaption>
+    </figure>
+    <div id="divider"><span>vs</span></div>
+    <figure class="panel" id="panel-b">
+      <canvas id="canvas-b" width="590" height="540"></canvas>
+      <figcaption>TWIN</figcaption>
+    </figure>
+    <div id="toast" class="hidden"></div>
+  </main>
+  <footer id="play-footer" class="hidden">Click either picture to mark a difference &middot; wrong marks cost 5 seconds &middot; arrows + Enter work too &middot; H hint &middot; M magnifier &middot; P pause &middot; 0 mute</footer>
+  <div id="found-strip" class="hidden" aria-live="polite"></div>
+
+  <section id="title-screen">
+    <div class="title-art" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+    <h1>Second Look</h1>
+    <p class="tagline">The Twinlight Gallery &mdash; every painting hangs beside its twin.<br>One of them is lying. Find every difference before the gallery lights go out.</p>
+    <div id="scene-cards"></div>
+    <div class="howto">
+      <div><b>Mark</b><span>Click either twin where they disagree. Both get circled.</span></div>
+      <div><b>Mistakes cost</b><span>A wrong mark burns 5 seconds and breaks your combo.</span></div>
+      <div><b>Tools</b><span>3 hints pulse near a hiding spot. The magnifier zooms both twins at once.</span></div>
+      <div><b>Keyboard</b><span>Arrows move the crosshair, Enter marks, H / M / P for hint, magnifier, pause.</span></div>
+    </div>
+    <p class="fineprint">Four hand-painted scenes, 36 differences, no two lies alike. Progress and best scores are kept in this browser.</p>
+  </section>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <h2 id="overlay-title">Paused</h2>
+      <div id="overlay-stars"></div>
+      <p id="overlay-body"></p>
+      <div id="overlay-stats"></div>
+      <div class="overlay-btns">
+        <button id="ov-primary">Resume</button>
+        <button id="ov-secondary">Restart</button>
+        <button id="ov-menu">Gallery</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
